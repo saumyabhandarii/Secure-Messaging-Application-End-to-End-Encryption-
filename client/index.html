@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Secure E2EE Messaging</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="container">
+    <h1>🔐 Secure End-to-End Encrypted Messaging</h1>
+    <p class="subtitle">
+      AES-256-GCM · RSA Digital Signatures · Replay Protection · SOC Alerts
+    </p>
+
+    <!-- Identity -->
+    <div class="card">
+      <h2>Receiver Identity</h2>
+      <label>Your Name (Receiver)</label>
+      <input type="text" id="username" placeholder="e.g. alice" />
+    </div>
+
+    <!-- Key Management -->
+    <div class="card">
+      <h2>Key Management</h2>
+      <button id="generateKeyBtn">
+        Generate Session Keys (AES + RSA)
+      </button>
+      <p id="keyStatus" class="status"></p>
+    </div>
+
+    <!-- Message -->
+    <div class="card">
+      <h2>Message</h2>
+      <textarea id="message" placeholder="Enter secret message"></textarea>
+
+      <div class="btn-group">
+        <button id="encryptBtn">Encrypt & Sign</button>
+        <button id="tamperBtn" class="danger">Tamper Ciphertext</button>
+        <button id="verifyBtn" class="secondary">Verify Signature</button>
+      </div>
+    </div>
+
+    <!-- Encrypted Output -->
+    <div class="card">
+      <h2>Encrypted Output (Read-Only)</h2>
+
+      <label>Encrypted AES Key (RSA)</label>
+      <textarea id="encryptedKey" readonly></textarea>
+
+      <label>Encrypted Message + Signature</label>
+      <textarea id="encryptedMessage" readonly></textarea>
+
+      <p id="signatureStatus" class="status"></p>
+    </div>
+
+    <!-- SOC ALERTS PANEL -->
+    <div class="card soc">
+      <h2>🚨 Security Operations Center (SOC) Alerts</h2>
+      <ul id="socAlerts"></ul>
+    </div>
+
+    <p class="footer">
+      All encryption, signing, verification, and security monitoring
+      are performed client-side. The server never accesses plaintext data.
+    </p>
+  </div>
+
+  <!-- Scripts order is IMPORTANT -->
+  <script src="crypto.js"></script>
+  <script src="socLogger.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
